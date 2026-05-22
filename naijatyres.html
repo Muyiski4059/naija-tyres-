@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NaijaTyres — Drive Confident</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #00C853;
+    --dark-green: #007A33;
+    --black: #0A0A0A;
+    --off-white: #F5F0E8;
+    --warm-gray: #C8C0B0;
+    --red: #E53935;
+    --card-bg: #141414;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--off-white);
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+  .nav-cta {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 0.55rem 1.4rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #00e65e; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--off-white); transition: all 0.3s; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 70px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 70px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    bottom: -2rem;
+    left: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(8rem, 20vw, 22rem);
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,200,83,0.12);
+    border: 1px solid rgba(0,200,83,0.3);
+    color: var(--green);
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--green); }
+  .hero-title .stroke {
+    -webkit-text-stroke: 2px var(--off-white);
+    color: transparent;
+  }
+  .hero-desc {
+    color: var(--warm-gray);
+    font-size: 1.05rem;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #00e65e; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--off-white);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.9rem 2.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+  .tyre-ring {
+    width: clamp(260px, 35vw, 480px);
+    height: clamp(260px, 35vw, 480px);
+    border-radius: 50%;
+    border: clamp(30px, 5vw, 60px) solid #1a1a1a;
+    position: relative;
+    animation: spinSlow 20s linear infinite;
+    box-shadow:
+      0 0 0 4px #222,
+      0 0 80px rgba(0,200,83,0.15),
+      inset 0 0 40px rgba(0,0,0,0.8);
+  }
+  .tyre-ring::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,200,83,0.2);
+  }
+  .tyre-ring::after {
+    content: '';
+    position: absolute; inset: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1e1e1e 30%, #111 70%);
+    border: 3px solid #222;
+  }
+  .tyre-tread {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: clamp(30px, 5vw, 60px) solid transparent;
+    border-top-color: #252525;
+    border-right-color: #1d1d1d;
+    animation: spinSlow 20s linear infinite reverse;
+  }
+  .tyre-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+    text-align: center;
+  }
+  .tyre-center-disc {
+    width: clamp(100px, 14vw, 180px);
+    height: clamp(100px, 14vw, 180px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #232323, #161616);
+    border: 3px solid #2a2a2a;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  }
+  .tyre-center-disc .disc-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+    letter-spacing: 2px;
+    color: var(--green);
+  }
+  .tyre-center-disc .disc-sub {
+    font-size: clamp(0.45rem, 0.8vw, 0.6rem);
+    color: var(--warm-gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero-stats {
+    grid-column: 1 / -1;
+    display: flex; gap: 0; flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .stat-item {
+    flex: 1; min-width: 140px;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    color: var(--warm-gray);
+    max-width: 540px;
+    font-weight: 300;
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ── BRANDS TICKER ── */
+  .brands-strip {
+    background: #111;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+    overflow: hidden;
+  }
+  .brands-track {
+    display: flex; gap: 3rem;
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+  }
+  .brand-chip {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    padding: 0.2rem 1rem;
+    border: 1px solid #222;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .brand-chip:hover { color: var(--green); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .product-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover { background: #1a1a1a; }
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .product-tag::before { content: ''; width: 16px; height: 1px; background: var(--green); }
+  .product-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .product-desc {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--off-white);
+    letter-spacing: 0.02em;
+  }
+  .product-price span { font-size: 0.9rem; color: var(--warm-gray); font-family: 'DM Sans', sans-serif; font-weight: 300; margin-left: 0.3rem; }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .why-left {
+    padding-right: 5%;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .why-right {
+    padding-left: 5%;
+  }
+  .feature-item {
+    display: flex; gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: rgba(0,200,83,0.2);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .feature-desc {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+  .why-visual {
+    background: linear-gradient(135deg, #111 0%, #161616 100%);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(0,200,83,0.05) 0%, transparent 60%);
+  }
+  .testimonial-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+  }
+  .testimonial-quote::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--green);
+    opacity: 0.3;
+    display: block;
+    line-height: 0.8;
+    margin-bottom: 0.5rem;
+  }
+  .testimonial-author {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .rating-stars { color: #FFD600; font-size: 1rem; letter-spacing: 2px; }
+
+  /* ── SHOP PAGE ── */
+  .shop-filters {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--warm-gray);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(0,200,83,0.06);
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .shop-card {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    transition: background 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .shop-card:hover { background: #1c1c1c; }
+  .shop-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .shop-badge.hot { background: rgba(229,57,53,0.15); color: var(--red); border: 1px solid rgba(229,57,53,0.3); }
+  .shop-badge.new { background: rgba(0,200,83,0.12); color: var(--green); border: 1px solid rgba(0,200,83,0.3); }
+  .shop-badge.sale { background: rgba(255,193,7,0.12); color: #FFC107; border: 1px solid rgba(255,193,7,0.3); }
+  .shop-tyre-vis {
+    display: flex; align-items: center; justify-content: center;
+    height: 100px; margin-bottom: 1.2rem;
+  }
+  .mini-tyre {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 12px solid #222;
+    background: radial-gradient(circle, #1a1a1a, #111);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 2px #1a1a1a;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .shop-card:hover .mini-tyre { transform: rotate(15deg); }
+  .mini-tyre::after {
+    content: '';
+    position: absolute; inset: 6px;
+    border-radius: 50%;
+    background: #131313;
+    border: 1px solid #202020;
+  }
+  .shop-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  .shop-size {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 0.5rem;
+  }
+  .shop-rating { font-size: 0.78rem; color: #FFD600; margin-bottom: 1rem; }
+  .shop-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .shop-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .add-btn {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    width: 34px; height: 34px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-btn:hover { background: #00e65e; transform: scale(1.08); }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    background: linear-gradient(to right, #111 0%, #0d0d0d 100%);
+    border: 1px solid var(--border);
+    padding: 5rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-hero::before {
+    content: 'NAIJA';
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+  .about-text p strong { color: var(--off-white); font-weight: 500; }
+  .values-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .value-item {
+    background: var(--card-bg);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    transition: background 0.2s;
+  }
+  .value-item:hover { background: #1a1a1a; }
+  .value-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .value-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+  .value-desc { font-size: 0.82rem; color: var(--warm-gray); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .team-card {
+    background: var(--card-bg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1rem;
+    border: 2px solid #222;
+  }
+  .team-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .team-role { font-size: 0.78rem; color: var(--green); margin-top: 0.2rem; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    min-height: 600px;
+  }
+  .contact-info {
+    background: #111;
+    padding: 3.5rem;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 2.5rem;
+  }
+  .contact-info-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .contact-info-title span { color: var(--green); }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .contact-value { font-size: 0.95rem; color: var(--off-white); }
+  .contact-form-area {
+    background: var(--card-bg);
+    padding: 3.5rem;
+  }
+  .form-row { display: flex; gap: 1rem; }
+  .form-group {
+    display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; flex: 1;
+  }
+  .form-group label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-weight: 600;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: #111;
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--green);
+  }
+  .form-group textarea { min-height: 110px; }
+  .form-submit {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+  }
+  .form-submit:hover { background: #00e65e; transform: translateY(-2px); }
+  .success-msg {
+    display: none;
+    background: rgba(0,200,83,0.1);
+    border: 1px solid rgba(0,200,83,0.3);
+    color: var(--green);
+    padding: 1rem;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--green); }
+  .footer-tagline { font-size: 0.88rem; color: var(--warm-gray); font-weight: 300; max-width: 260px; line-height: 1.6; }
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a {
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.78rem; color: #555; }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 34px; height: 34px;
+    border: 1px solid #222;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── CART ── */
+  .cart-dot {
+    position: absolute; top: -4px; right: -4px;
+    width: 14px; height: 14px;
+    background: var(--green);
+    border-radius: 50%;
+    font-size: 0.55rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--black);
+    font-weight: 700;
+  }
+  .cart-btn {
+    position: relative;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s;
+  }
+  .cart-btn:hover { border-color: var(--green); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin: 3rem auto 0; }
+    .hero-stats { margin-top: 2rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-left { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 3rem; margin-bottom: 3rem; }
+    .why-right { padding-left: 0; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-info { border-right: none; border-bottom: 1px solid var(--border); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; }
+    .stat-item { min-width: 45%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">Naija<span>Tyres</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a href="#" onclick="showPage('shop',this)">Shop</a></li>
+    <li><a href="#" onclick="showPage('about',this)">About</a></li>
+    <li><a href="#" onclick="showPage('contact',this)">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:1rem;align-items:center">
+    <button class="cart-btn" id="cartBtn" onclick="showPage('shop', document.querySelector('.nav-links a:nth-child(2)'))">
+      🛒 Cart
+      <span class="cart-dot" id="cartCount">0</span>
+    </button>
+    <button class="nav-cta" onclick="showPage('shop', null)">Shop Now</button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">TYRES</div>
+    <div class="hero-content">
+      <div class="hero-badge">Nigeria's #1 Tyre Retailer</div>
+      <h1 class="hero-title">
+        Drive<br/>
+        <span class="stroke">Confident.</span><br/>
+        Drive <span class="accent">Safe.</span>
+      </h1>
+      <p class="hero-desc">Premium tyres for every road. From Lagos gridlock to cross-country highways — we've got you covered with top brands at unbeatable prices.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('shop', null)">Explore Tyres</button>
+        <button class="btn-outline" onclick="showPage('contact', null)">Get a Quote</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tyre-ring">
+        <div class="tyre-tread"></div>
+        <div class="tyre-center">
+          <div class="tyre-center-disc">
+            <span class="disc-logo">NaijaTyres</span>
+            <span class="disc-sub">Est. 2010</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">15K+</div><div class="stat-label">Tyres Sold</div></div>
+      <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">Top Brands</div></div>
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Store Locations</div></div>
+      <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Customer Rating</div></div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <div class="brands-strip">
+    <div class="brands-track">
+      <span class="brand-chip">Michelin</span>
+      <span class="brand-chip">Bridgestone</span>
+      <span class="brand-chip">Dunlop</span>
+      <span class="brand-chip">Continental</span>
+      <span class="brand-chip">Goodyear</span>
+      <span class="brand-chip">Pirelli</span>
+      <span class="brand-chip">Hankook</span>
+      <span class="brand-chip">Toyo</span>
+      <span class="brand-chip">Yokohama</span>
+      <span class="brand-chip">Cooper</span>
+      <!-- duplicate for seamless loop -->
+      <span class="brand-chip">Michelin</span>
+      <span class="brand-chip">Bridgestone</span>
+      <span class="brand-chip">Dunlop</span>
+      <span class="brand-chip">Continental</span>
+      <span class="brand-chip">Goodyear</span>
+      <span class="brand-chip">Pirelli</span>
+      <span class="brand-chip">Hankook</span>
+      <span class="brand-chip">Toyo</span>
+      <span class="brand-chip">Yokohama</span>
+      <span class="brand-chip">Cooper</span>
+    </div>
+  </div>
+
+  <!-- FEATURED CATEGORIES -->
+  <section>
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Built For<br/><span style="color:var(--green)">Every Road.</span></h2>
+    <p class="section-desc">Whether you drive a saloon, SUV, commercial truck, or a motorbike — NaijaTyres stocks the right fit for you.</p>
+    <div class="products-grid reveal">
+      <div class="product-card">
+        <span class="product-tag">Passenger Cars</span>
+        <span class="product-icon">🚗</span>
+        <div class="product-name">Car Tyres</div>
+        <p class="product-desc">Smooth ride and superior grip for sedans, hatchbacks, and saloon cars. Available in all popular sizes.</p>
+        <div class="product-price">From ₦18,000 <span>/ tyre</span></div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">SUVs & Crossovers</span>
+        <span class="product-icon">🚙</span>
+        <div class="product-name">SUV Tyres</div>
+        <p class="product-desc">Designed for on-road comfort and off-road capability. Perfect for Nigerian terrain.</p>
+        <div class="product-price">From ₦28,000 <span>/ tyre</span></div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Commercial</span>
+        <span class="product-icon">🚛</span>
+        <div class="product-name">Truck Tyres</div>
+        <p class="product-desc">Heavy-duty tyres built for long-haul durability under full load conditions across all routes.</p>
+        <div class="product-price">From ₦65,000 <span>/ tyre</span></div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Two-wheelers</span>
+        <span class="product-icon">🏍️</span>
+        <div class="product-name">Bike Tyres</div>
+        <p class="product-desc">Reliable and affordable motorcycle tyres for okada, dispatch, and personal bikes.</p>
+        <div class="product-price">From ₦5,500 <span>/ tyre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="background:#0c0c0c; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="why-grid">
+      <div class="why-left">
+        <p class="section-label">Why NaijaTyres</p>
+        <h2 class="section-title">The Naija<br/><span style="color:var(--green)">Difference.</span></h2>
+        <p class="section-desc" style="margin-bottom:0">We're not just selling tyres. We're keeping Nigeria moving — safely, affordably, and with confidence.</p>
+        <div class="feature-item reveal">
+          <div class="feature-num">01</div>
+          <div><div class="feature-title">100% Authentic Products</div><p class="feature-desc">Every tyre comes with manufacturer certification. No counterfeits, no compromises.</p></div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-num">02</div>
+          <div><div class="feature-title">Competitive Naira Pricing</div><p class="feature-desc">We import directly, cutting out middlemen so you get premium tyres at fair local prices.</p></div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-num">03</div>
+          <div><div class="feature-title">Expert Guidance</div><p class="feature-desc">Our tyre specialists help you choose the right tyre for your vehicle and driving habits.</p></div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-num">04</div>
+          <div><div class="feature-title">Nationwide Delivery</div><p class="feature-desc">From Lagos to Abuja, Kano to Port Harcourt — we deliver across Nigeria.</p></div>
+        </div>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-visual">
+          <p class="testimonial-quote">"Got my Bridgestones delivered to Abuja in 2 days. Price was way better than anywhere else in town."</p>
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="testimonial-author">— Chukwuemeka O., Abuja</div>
+          </div>
+        </div>
+        <div class="why-visual">
+          <p class="testimonial-quote">"Finally a tyre shop that knows what they're doing. They matched the exact size for my Land Cruiser without any wahala."</p>
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="testimonial-author">— Fatima A., Lagos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="text-align:center; padding:5rem 5%; position:relative; overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,200,83,0.07) 0%, transparent 70%);pointer-events:none;"></div>
+    <p class="section-label" style="text-align:center">Ready to Roll?</p>
+    <h2 class="section-title reveal" style="color:var(--green)">Get Your Tyres Today.</h2>
+    <p class="section-desc reveal" style="margin:0 auto 2.5rem">Browse our full catalogue or call us now for expert advice and instant pricing.</p>
+    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" style="font-size:1rem;padding:1.1rem 3rem;" onclick="showPage('shop', null)">Shop All Tyres</button>
+      <button class="btn-outline" style="font-size:1rem;padding:1.1rem 3rem;" onclick="showPage('contact', null)">Contact Us</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════ SHOP PAGE ══════════════════ -->
+<div class="page" id="page-shop">
+  <section>
+    <p class="section-label">Our Catalogue</p>
+    <h2 class="section-title">Shop <span style="color:var(--green)">Tyres.</span></h2>
+    <p class="section-desc">Browse by category or scroll the full collection. All prices in Naira.</p>
+
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterShop('all', this)">All Tyres</button>
+      <button class="filter-btn" onclick="filterShop('car', this)">Car</button>
+      <button class="filter-btn" onclick="filterShop('suv', this)">SUV / 4WD</button>
+      <button class="filter-btn" onclick="filterShop('truck', this)">Truck</button>
+      <button class="filter-btn" onclick="filterShop('bike', this)">Bike</button>
+    </div>
+
+    <div class="shop-grid" id="shopGrid">
+      <!-- JS populated -->
+    </div>
+
+    <p style="color:var(--warm-gray);font-size:0.82rem;margin-top:1.5rem;text-align:center;">Prices shown are indicative and may vary. Contact us for bulk pricing and special orders.</p>
+  </section>
+</div>
+
+<!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+<div class="page" id="page-about">
+  <section style="padding-bottom:0">
+    <div class="about-hero">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title" style="max-width:600px">Nigeria's Trusted<br/><span style="color:var(--green)">Tyre Partner</span><br/>Since 2010.</h2>
+    </div>
+    <div class="about-grid" style="padding:0 5%">
+      <div class="about-text reveal">
+        <p>NaijaTyres was founded in <strong>Lagos in 2010</strong> with a simple mission: give every Nigerian driver access to genuine, high-quality tyres at prices that make sense. What started as a single shop in Mushin has grown into one of Nigeria's most trusted tyre retail brands.</p>
+        <p>We source directly from the world's leading manufacturers — <strong>Michelin, Bridgestone, Dunlop, Continental</strong> and more — ensuring every tyre we sell is certified authentic, fully warranted, and road-ready for Nigerian conditions.</p>
+        <p>Today, with <strong>12 locations</strong> across Lagos, Abuja, Port Harcourt, Kano, and Ibadan, plus nationwide delivery, NaijaTyres is where Nigeria comes for reliable rubber.</p>
+        <p>Our team of trained tyre specialists understands the unique demands of Nigerian roads — from flooded expressways to dusty northern highways. We don't just sell tyres; we match the right tyre to your vehicle, your terrain, and your budget.</p>
+        <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="showPage('shop', null)">Browse Catalogue</button>
+          <button class="btn-outline" onclick="showPage('contact', null)">Talk to an Expert</button>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="values-list">
+          <div class="value-item">
+            <span class="value-icon">🛡️</span>
+            <div><div class="value-title">Authenticity Guaranteed</div><div class="value-desc">Every tyre comes with manufacturer documentation and serial verification.</div></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">🇳🇬</span>
+            <div><div class="value-title">Proudly Nigerian</div><div class="value-desc">Locally staffed, Naira-priced, and built around the needs of Nigerian drivers.</div></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">💬</span>
+            <div><div class="value-title">Customer First</div><div class="value-desc">Our specialists listen, advise, and never push you into the wrong purchase.</div></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">🚚</span>
+            <div><div class="value-title">Fast Nationwide Delivery</div><div class="value-desc">Order by noon, dispatched same day. Most cities receive within 48 hours.</div></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">♻️</span>
+            <div><div class="value-title">Responsible Business</div><div class="value-desc">We operate a tyre recycling programme to reduce rubber waste across Nigeria.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section>
+    <p class="section-label">The People</p>
+    <h2 class="section-title">Meet the <span style="color:var(--green)">Team.</span></h2>
+    <div class="team-grid reveal">
+      <div class="team-card"><div class="team-avatar">👨🏾‍💼</div><div class="team-name">Adebayo Okafor</div><div class="team-role">CEO & Founder</div></div>
+      <div class="team-card"><div class="team-avatar">👩🏾‍💼</div><div class="team-name">Ngozi Eze</div><div class="team-role">Head of Procurement</div></div>
+      <div class="team-card"><div class="team-avatar">👨🏾‍🔧</div><div class="team-name">Musa Abdullahi</div><div class="team-role">Lead Tyre Specialist</div></div>
+      <div class="team-card"><div class="team-avatar">👩🏽‍💻</div><div class="team-name">Chidera Nwosu</div><div class="team-role">Customer Experience</div></div>
+      <div class="team-card"><div class="team-avatar">👨🏿‍📦</div><div class="team-name">Tunde Fashola</div><div class="team-role">Logistics Manager</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div class="page" id="page-contact">
+  <section>
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">We're Here<br/><span style="color:var(--green)">To Help.</span></h2>
+    <p class="section-desc">Have questions about a tyre size? Need a bulk quote? Want to find your nearest branch? Reach out and we'll respond within the hour.</p>
+
+    <div class="contact-layout reveal">
+      <div class="contact-info">
+        <div>
+          <div class="contact-info-title">NaijaTyres<br/><span>HQ Lagos.</span></div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📍</span>
+          <div><div class="contact-label">Address</div><div class="contact-value">14 Tyre Close, Off Ikorodu Road,<br/>Mushin, Lagos State</div></div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📞</span>
+          <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-value">+234 901 234 5678<br/>+234 812 345 6789</div></div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📧</span>
+          <div><div class="contact-label">Email</div><div class="contact-value">hello@naijatyres.ng<br/>sales@naijatyres.ng</div></div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">🕐</span>
+          <div><div class="contact-label">Opening Hours</div><div class="contact-value">Mon – Sat: 8am – 7pm<br/>Sunday: 10am – 4pm</div></div>
+        </div>
+        <div>
+          <div class="contact-label" style="margin-bottom:0.75rem">Other Branches</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;color:var(--warm-gray)">
+            <span>🏢 Abuja — Wuse 2</span>
+            <span>🏢 Port Harcourt — GRA</span>
+            <span>🏢 Kano — Sabon Gari</span>
+            <span>🏢 Ibadan — Ring Road</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-area">
+        <div style="margin-bottom:2rem">
+          <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.3rem">Send Us a Message</p>
+          <p style="font-size:0.85rem;color:var(--warm-gray)">We'll get back to you within 1 business hour.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Emeka"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Obi"/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="emeka@example.com"/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select>
+            <option>Select enquiry type...</option>
+            <option>Tyre Size Enquiry</option>
+            <option>Price / Bulk Quote</option>
+            <option>Delivery Tracking</option>
+            <option>Branch Location</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us your vehicle type, tyre size, or any questions you have..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        <div class="success-msg" id="successMsg">✅ Message sent! We'll be in touch shortly.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Naija<span>Tyres</span></div>
+      <p class="footer-tagline">Nigeria's most trusted tyre retailer. Premium brands, authentic products, nationwide delivery.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links">
+        <li><a onclick="showPage('shop',null)">Car Tyres</a></li>
+        <li><a onclick="showPage('shop',null)">SUV Tyres</a></li>
+        <li><a onclick="showPage('shop',null)">Truck Tyres</a></li>
+        <li><a onclick="showPage('shop',null)">Bike Tyres</a></li>
+        <li><a onclick="showPage('shop',null)">All Brands</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a onclick="showPage('about',null)">About Us</a></li>
+        <li><a onclick="showPage('about',null)">Our Team</a></li>
+        <li><a onclick="showPage('contact',null)">Find a Branch</a></li>
+        <li><a onclick="showPage('contact',null)">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Support</p>
+      <ul class="footer-links">
+        <li><a onclick="showPage('contact',null)">Contact Us</a></li>
+        <li><a>Track My Order</a></li>
+        <li><a>Tyre Guide</a></li>
+        <li><a>Warranty Policy</a></li>
+        <li><a>FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 NaijaTyres Ltd. All rights reserved. RC 1234567.</p>
+    <div class="footer-socials">
+      <a class="social-btn">𝕏</a>
+      <a class="social-btn">📘</a>
+      <a class="social-btn">📸</a>
+      <a class="social-btn">💬</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── PAGE ROUTING ──
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  initReveal();
+}
+
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'fixed';
+  links.style.top = '70px';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = '#0a0a0a';
+  links.style.padding = '1.5rem 5%';
+  links.style.borderBottom = '1px solid var(--border)';
+  links.style.zIndex = '99';
+}
+
+// ── SHOP DATA ──
+const tyres = [
+  { id:1, name:'Michelin Energy XM2', cat:'car', size:'185/65 R15', price:'₦22,500', badge:'hot', rating:'★★★★★ (412)' },
+  { id:2, name:'Bridgestone Ecopia EP300', cat:'car', size:'195/55 R16', price:'₦26,000', badge:'new', rating:'★★★★★ (287)' },
+  { id:3, name:'Dunlop SP Sport LM705', cat:'car', size:'205/60 R16', price:'₦24,500', badge:'', rating:'★★★★☆ (198)' },
+  { id:4, name:'Continental CrossContact', cat:'suv', size:'235/60 R18', price:'₦52,000', badge:'hot', rating:'★★★★★ (155)' },
+  { id:5, name:'Goodyear Wrangler AT', cat:'suv', size:'265/70 R17', price:'₦48,000', badge:'new', rating:'★★★★★ (201)' },
+  { id:6, name:'Hankook Dynapro ATM', cat:'suv', size:'245/65 R17', price:'₦42,000', badge:'sale', rating:'★★★★☆ (134)' },
+  { id:7, name:'Pirelli Scorpion ATR', cat:'suv', size:'255/55 R19', price:'₦58,000', badge:'', rating:'★★★★★ (88)' },
+  { id:8, name:'Bridgestone R623 Cargo', cat:'truck', size:'215/70 R15C', price:'₦72,000', badge:'hot', rating:'★★★★★ (63)' },
+  { id:9, name:'Michelin XZE2+ HD', cat:'truck', size:'11R22.5', price:'₦145,000', badge:'', rating:'★★★★★ (41)' },
+  { id:10, name:'Continental HSR2 Truck', cat:'truck', size:'295/80 R22.5', price:'₦130,000', badge:'new', rating:'★★★★☆ (29)' },
+  { id:11, name:'IRC MB-67 Motorcycle', cat:'bike', size:'100/90-17', price:'₦6,200', badge:'', rating:'★★★★☆ (302)' },
+  { id:12, name:'Dunlop TT900 Moto', cat:'bike', size:'2.75-17', price:'₦5,800', badge:'hot', rating:'★★★★★ (445)' },
+];
+
+let cart = 0;
+
+function renderShop(filter = 'all') {
+  const grid = document.getElementById('shopGrid');
+  const filtered = filter === 'all' ? tyres : tyres.filter(t => t.cat === filter);
+  grid.innerHTML = filtered.map(t => `
+    <div class="shop-card">
+      ${t.badge ? `<span class="shop-badge ${t.badge}">${t.badge.toUpperCase()}</span>` : '<div style="height:26px"></div>'}
+      <div class="shop-tyre-vis"><div class="mini-tyre"></div></div>
+      <div class="shop-name">${t.name}</div>
+      <div class="shop-size">${t.size}</div>
+      <div class="shop-rating">${t.rating}</div>
+      <div class="shop-footer">
+        <div class="shop-price">${t.price}</div>
+        <button class="add-btn" onclick="addToCart()">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterShop(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop(cat);
+}
+
+function addToCart() {
+  cart++;
+  document.getElementById('cartCount').textContent = cart;
+  const btn = event.target;
+  btn.textContent = '✓';
+  btn.style.background = '#007A33';
+  setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1200);
+}
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 5000);
+}
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// INIT
+renderShop();
+initReveal();
+</script>
+</body>
+</html>
